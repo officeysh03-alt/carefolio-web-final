@@ -1,0 +1,51 @@
+{
+  "name": "carefolio",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "tesseract.js"
+    ]
+  },
+  "main": "index.ts",
+  "scripts": {
+    "start": "node scripts/prepare-pdf.mjs && expo start --web --port 8081",
+    "web": "node scripts/prepare-pdf.mjs && expo start --web --port 8081",
+    "preview:web": "node --experimental-strip-types scripts/serve-web.mjs",
+    "build:web": "node scripts/prepare-pdf.mjs && expo export --platform web && node scripts/finalize-web.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node scripts/run-browser-checks.mjs",
+    "test:e2e:home": "node scripts/home-preview-e2e.mjs",
+    "test:research": "node scripts/run-research-checks.mjs",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\" \"tests/*.test.mjs\"",
+    "evaluate:receipts": "node --experimental-strip-types scripts/evaluate-receipts.mjs",
+    "evaluate:images": "node --experimental-strip-types scripts/evaluate-receipt-images.mjs"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~57.0.18",
+    "expo": "~57.0.32",
+    "expo-dev-client": "~57.0.19",
+    "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.7",
+    "expo-font": "~57.0.4",
+    "expo-image-picker": "~57.0.20",
+    "expo-notifications": "~57.0.22",
+    "expo-sharing": "~57.0.22",
+    "expo-sqlite": "~57.0.4",
+    "expo-status-bar": "~57.0.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "react-native-web": "^0.21.4",
+    "tesseract.js": "6.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "playwright": "1.62.1",
+    "prettier": "3.8.1",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "description": "형식 설명용 합성 예시입니다. 모든 행이 sample:true이므로 기본 실측 평가에서 제외됩니다. 실제 이미지 OCR 결과가 아닙니다.",
+  "rows": [
+    {
+      "id": "SYNTHETIC-RECEIPT-001",
+      "sample": true,
+      "inputMethod": "receipt",
+      "groundTruth": {
+        "name": "합성 테스트 태블릿",
+        "model": "SYNTH-TAB-01",
+        "serial": null,
+        "purchaseDate": "2026-10-01",
+        "price": 500000,
+        "store": "합성 매장"
+      },
+      "recognizedText": "구매처: 합성 매장\n상품명: 합성 테스트 태블릿\n모델명: SYNTH-TAB-01\n구매일: 2026.10.01\n합계: 500,000원",
+      "groundTruthText": "구매처: 합성 매장\n상품명: 합성 테스트 태블릿\n모델명: SYNTH-TAB-01\n구매일: 2026.10.01\n합계: 500,000원"
+    },
+    {
+      "id": "SYNTHETIC-LABEL-001",
+      "sample": true,
+      "inputMethod": "label",
+      "groundTruth": {
+        "model": "SYNTH-LABEL-02",
+        "serial": "SYNTH-SERIAL-02",
+        "purchaseDate": null,
+        "price": null,
+        "store": null
+      },
+      "recognizedText": "모델명: SYNTH-LABEL-02\n일련번호: SYNTH-SERIAL-02\n제조일: 2026.01.01"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.expo/
+.netlify/
+public/pdfjs/
+qa/
+coverage/
+output/
+.env
+.env.*
+*.log
+*.pem
+*.p12
+.DS_Store
+Thumbs.db

@@ -1,0 +1,367 @@
+{
+  "dateKST": "2026-12-06",
+  "site": "https://carefolio-capstone.netlify.app",
+  "deployment": {
+    "publishedAt": "2026-12-06T07:07:25.800Z",
+    "state": "ready",
+    "webBundles": [
+      {
+        "path": "/_expo/static/js/web/index-3252215afa79b7ffeaf1ef38d384ef9b.js",
+        "http": 200,
+        "sha256": "a695d8c01cd5526fcd1c66d0494ac71b7c17f03b60fc4c8a67ddc2c347fffabc",
+        "match": true,
+        "linkedFromHTML": false
+      },
+      {
+        "path": "/_expo/static/js/web/index-894f66009c1c814a7fc145430eed719a.js",
+        "http": 200,
+        "sha256": "b6edf7296f829686fa23069a66d225271a61468e0c0735576569f485532d571c",
+        "match": true,
+        "linkedFromHTML": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "keychron-refurb",
+        "sha256": "8b3e4fecfa7a38ee72f49a386c0c4d52633043698ad924913bf79473e88140df",
+        "matchesPrior": true
+      },
+      {
+        "name": "market-lookup",
+        "sha256": "835b9d1db973b13dda8bb1039ad7c589c1190486214a0c50357d71ae706f7a99",
+        "matchesPrior": true
+      },
+      {
+        "name": "warranty-policy",
+        "sha256": "17c014b9554e1a187c6a9331f098564483b0ea8d195e90450d85dcde9b54ff3c",
+        "matchesPrior": true
+      }
+    ],
+    "publicRequests": [
+      {
+        "name": "warranty-policy",
+        "status": 200,
+        "outcome": "ok",
+        "years": 1
+      },
+      {
+        "name": "keychron-refurb",
+        "status": 200
+      },
+      {
+        "name": "market-lookup",
+        "status": 200,
+        "outcome": "ok",
+        "offers": 1
+      }
+    ]
+  },
+  "before": {
+    "issue": "The original AirPods Pro 2 · A3047 sample returned no official domestic part.",
+    "reproducedAt": "2026-12-06T07:00:50.803Z"
+  },
+  "build": {
+    "typecheck": true,
+    "unitPassed": 194,
+    "unitFailed": 0,
+    "webBuild": true
+  },
+  "targeted": {
+    "unauthenticated": true,
+    "providerMocks": false,
+    "passed": 6,
+    "browsers": [
+      {
+        "channel": "chrome",
+        "version": "158.0.8127.37",
+        "startedAt": "2026-12-06T07:07:45.092Z",
+        "finishedAt": "2026-12-06T07:08:01.666Z",
+        "checks": [
+          {
+            "id": "desktop",
+            "viewport": {
+              "width": 1440,
+              "height": 960
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "existing AirPods Pro 2 A3047 sample shows genuine second-gen tips, KRW 19,000 and date",
+              "browser Back returns to dashboard",
+              "newly registered AirPods Pro 2 matches same genuine tips",
+              "registered first-generation AirPods do not inherit second-generation tips"
+            ],
+            "officialPages": [
+              {
+                "label": "Apple Store에서 이어팁 가격 확인",
+                "href": "https://www.apple.com/kr/shop/product/mc4v4fe/a",
+                "title": "AirPods Pro 2 이어팁 - 4세트 - Apple (KR)",
+                "http": 200
+              },
+              {
+                "label": "로지텍 공식 보증 조건 보기",
+                "href": "https://www.logitech.com/ko-kr/shop/p/mx-keys-s",
+                "title": "MX Keys S 키보드 구매 - 풀사이즈 또는 미니 | 로지텍",
+                "http": 200
+              },
+              {
+                "label": "로지텍 공식 A/S 센터 열기",
+                "href": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+                "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+                "http": 200
+              }
+            ]
+          },
+          {
+            "id": "mobile",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "existing AirPods Pro 2 A3047 sample shows genuine second-gen tips, KRW 19,000 and date",
+              "browser Back returns to dashboard"
+            ]
+          },
+          {
+            "id": "upgrade",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "all saved fields unchanged on open and after demo/reload/back; deleted samples remain absent"
+            ],
+            "syntheticSavedRecordSHA256": "8f26e7633ab34fa05832fa9d683bda9f3a80ded740c2456c7d0b0353497807aa"
+          }
+        ]
+      },
+      {
+        "channel": "edge",
+        "version": "158.0.4370.45",
+        "startedAt": "2026-12-06T07:07:45.198Z",
+        "finishedAt": "2026-12-06T07:08:03.558Z",
+        "checks": [
+          {
+            "id": "desktop",
+            "viewport": {
+              "width": 1440,
+              "height": 960
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "existing AirPods Pro 2 A3047 sample shows genuine second-gen tips, KRW 19,000 and date",
+              "browser Back returns to dashboard",
+              "newly registered AirPods Pro 2 matches same genuine tips",
+              "registered first-generation AirPods do not inherit second-generation tips"
+            ],
+            "officialPages": [
+              {
+                "label": "Apple Store에서 이어팁 가격 확인",
+                "href": "https://www.apple.com/kr/shop/product/mc4v4fe/a",
+                "title": "AirPods Pro 2 이어팁 - 4세트 - Apple (KR)",
+                "http": 200
+              },
+              {
+                "label": "로지텍 공식 보증 조건 보기",
+                "href": "https://www.logitech.com/ko-kr/shop/p/mx-keys-s",
+                "title": "MX Keys S 키보드 구매 - 풀사이즈 또는 미니 | 로지텍",
+                "http": 200
+              },
+              {
+                "label": "로지텍 공식 A/S 센터 열기",
+                "href": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+                "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+                "http": 200
+              }
+            ]
+          },
+          {
+            "id": "mobile",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "existing AirPods Pro 2 A3047 sample shows genuine second-gen tips, KRW 19,000 and date",
+              "browser Back returns to dashboard"
+            ]
+          },
+          {
+            "id": "upgrade",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "uncaughtErrors": 0,
+            "steps": [
+              "three home shortcuts in first viewport, no horizontal overflow",
+              "dated KRW 19,000 source and hypothetical resale 70,000 → 50,000 → 70,000",
+              "one-year estimate and official policy link",
+              "official Korea center link, accessible expand/collapse",
+              "all saved fields unchanged on open and after demo/reload/back; deleted samples remain absent"
+            ],
+            "syntheticSavedRecordSHA256": "8f26e7633ab34fa05832fa9d683bda9f3a80ded740c2456c7d0b0353497807aa"
+          }
+        ]
+      }
+    ]
+  },
+  "regression": {
+    "firstRun": {
+      "passed": 141,
+      "completedSuccessfully": 24,
+      "suites": [
+        {
+          "name": "storage-e2e",
+          "code": 0,
+          "passed": 5
+        },
+        {
+          "name": "e2e",
+          "code": 0,
+          "passed": 12
+        },
+        {
+          "name": "improvements-e2e",
+          "code": 0,
+          "passed": 6
+        },
+        {
+          "name": "registration-draft-e2e",
+          "code": 0,
+          "passed": 5
+        },
+        {
+          "name": "profile-e2e",
+          "code": 0,
+          "passed": 8
+        },
+        {
+          "name": "phase2-e2e",
+          "code": 0,
+          "passed": 7
+        },
+        {
+          "name": "reference-prices-e2e",
+          "code": 0,
+          "passed": 7
+        },
+        {
+          "name": "boundaries-e2e",
+          "code": 0,
+          "passed": 2
+        },
+        {
+          "name": "backup-volumes-e2e",
+          "code": 0,
+          "passed": 3
+        },
+        {
+          "name": "costs-e2e",
+          "code": 0,
+          "passed": 6
+        },
+        {
+          "name": "summary-e2e",
+          "code": 0,
+          "passed": 6
+        },
+        {
+          "name": "limits-e2e",
+          "code": 0,
+          "passed": 4
+        },
+        {
+          "name": "csv-e2e",
+          "code": 0,
+          "passed": 7
+        },
+        {
+          "name": "pdf-receipt-e2e",
+          "code": 0,
+          "passed": 4
+        },
+        {
+          "name": "evidence-e2e",
+          "code": 0,
+          "passed": 6
+        },
+        {
+          "name": "reference-management-e2e",
+          "code": 0,
+          "passed": 4
+        },
+        {
+          "name": "accessibility-e2e",
+          "code": 0,
+          "passed": 3
+        },
+        {
+          "name": "peripheral-service-e2e",
+          "code": 0,
+          "passed": 2
+        },
+        {
+          "name": "receipts-e2e",
+          "code": 0,
+          "passed": 11
+        },
+        {
+          "name": "product-research-e2e",
+          "code": 0,
+          "passed": 4
+        },
+        {
+          "name": "ocr-recovery-e2e",
+          "code": 0,
+          "passed": 12
+        },
+        {
+          "name": "resale-estimate-e2e",
+          "code": 0,
+          "passed": 8
+        },
+        {
+          "name": "navigation-e2e",
+          "code": 0,
+          "passed": 3
+        },
+        {
+          "name": "device-navigation-e2e",
+          "code": 0,
+          "passed": 6
+        }
+      ]
+    },
+    "notes": "Named scenarios. Some existing regression suites use fixed provider/OCR responses and controlled storage conditions. The separate six live conditions used no stubs. Mobile dimensions were simulated on Windows."
+  }
+}

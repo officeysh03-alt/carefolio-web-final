@@ -1,0 +1,200 @@
+{
+  "checkedDateKST": "2026-12-06",
+  "productionURL": "https://carefolio-capstone.netlify.app",
+  "proof": {
+    "webBundles": [
+      {
+        "path": "_expo/static/js/web/index-517e1e19102d91e5161c5e1e07cfe415.js",
+        "sha256": "daa7170ad046841c59e8e13768649db779e9f2416c7396d729b7ebf235a69e27",
+        "matchedPublishedResponse": true
+      },
+      {
+        "path": "_expo/static/js/web/index-580bd70aafd88f4c3973a27162912a3a.js",
+        "sha256": "eb4863fee815fc1347440c27adb0783cf344861047fcbfccc8ac30adfe77acab",
+        "matchedPublishedResponse": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "keychron-refurb",
+        "sha256": "8b3e4fecfa7a38ee72f49a386c0c4d52633043698ad924913bf79473e88140df",
+        "matchedNetlifyDeploy": true
+      },
+      {
+        "name": "market-lookup",
+        "sha256": "835b9d1db973b13dda8bb1039ad7c589c1190486214a0c50357d71ae706f7a99",
+        "matchedNetlifyDeploy": true
+      },
+      {
+        "name": "warranty-policy",
+        "sha256": "17c014b9554e1a187c6a9331f098564483b0ea8d195e90450d85dcde9b54ff3c",
+        "matchedNetlifyDeploy": true
+      }
+    ],
+    "scope": "Hashes are for the two app JS bundles and three published functions, not the entire CDN response tree."
+  },
+  "freshInstall": {
+    "node": "24.21.0",
+    "pnpm": "11.25.0",
+    "frozenLockfile": true,
+    "typecheck": true,
+    "unitPassed": 188,
+    "unitFailed": 0,
+    "webBuild": true
+  },
+  "browser": {
+    "chrome": "158.0.8127.37",
+    "edge": "158.0.4370.45",
+    "suites": 24,
+    "firstRunSuitesCompleted": 23,
+    "firstRunScenarioPasses": 137,
+    "distinctScenariosPassedAfterRetry": 141,
+    "exceptions": [
+      {
+        "scenario": "closing registration aborts startup immediately and leaves no running worker",
+        "realEngineCancelPasses": 3,
+        "suite": "ocr-recovery-e2e",
+        "initial": "worker count immediately after termination was 1 instead of 0",
+        "confirmedProductionFault": false,
+        "isolatedRerun": "12/12 suite checks passed including the affected scenario"
+      }
+    ],
+    "notes": [
+      "Anonymous contexts; Chrome via Playwright; no account or pre-existing customer data.",
+      "Product research stubs market, warranty and first-party catalog responses; resale stubs market response. Recovery stubs OCR engine and uses a virtual clock; receipt validation counts unwanted OCR requests. Separate OCR set and real cancel checks run without stubs.",
+      "Storage concurrency includes test-harness loading committed local TS modules on production origin in addition to UI cases. Heavy test records go only to browser IndexedDB.",
+      "Mobile uses simulated 320 and 393 widths, keyboard/motion/focus tests do not certify all accessibility criteria.",
+      "16-image sample is two variants of eight synthetic receipts and should not be generalized to real purchases. Other browser results using these images are not independent samples."
+    ]
+  },
+  "paperReceipts": {
+    "kind": "8 synthetic receipts, clear and tilted. The same 16 images in Chrome and Edge.",
+    "productNameExact": 4,
+    "purchaseDateExact": 16,
+    "incorrectNonemptyProduct": 8,
+    "emptyProduct": 4,
+    "perImage": [
+      {
+        "id": "S01-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S02-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S03-clear.jpg",
+        "productExact": true,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S04-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S05-clear.jpg",
+        "productExact": true,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S06-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S07-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S08-clear.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S01-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S02-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S03-tilted.jpg",
+        "productExact": true,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S04-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S05-tilted.jpg",
+        "productExact": true,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S06-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S07-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      },
+      {
+        "id": "S08-tilted.jpg",
+        "productExact": false,
+        "purchaseDateExact": true,
+        "noAmountField": true
+      }
+    ]
+  },
+  "onlinePDF": {
+    "originalPrivateDocuments": 2,
+    "combinedChecks": {
+      "softwareDenied": true,
+      "softwareNoSkip": true,
+      "fullWrappedName": true,
+      "dateExact": true,
+      "totalExact": true,
+      "originalIdentical": true,
+      "replacementDenied": true,
+      "originalRetainedAfterReject": true
+    },
+    "privacy": "Requests limited to the necessary public static assets. No filenames, receipt contents, or identifying fields retained here."
+  },
+  "products": {
+    "distinctDevices": 7,
+    "realInterfaceTabs": 28,
+    "initialSampleModelsWithNoShownPrices": 4,
+    "knownIssue": "First visit AirPods Pro 2 A3047 sample misses 19,000 KRW part that appears for a newly entered AirPods Pro 2 model",
+    "resaleExample": {
+      "manualNormalKRW": 100000,
+      "repairCostKRW": 30000,
+      "suggestedKRW": 70000
+    }
+  }
+}
