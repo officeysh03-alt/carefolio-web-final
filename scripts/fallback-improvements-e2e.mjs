@@ -71,7 +71,7 @@ try {
   check("all three price/recommendation search links open model-specific queries");
 
   await button("기기 · 보증 정보").click();
-  await button("수리·교체 비교").click();
+  await page.getByRole("dialog").last().getByRole("button",{name:"수리·교체 비교",exact:true}).click();
   await waitForPanelClose(page);
   await button("거래 완료가격").click();
   await button("정상 작동 확인").click();
@@ -94,7 +94,7 @@ try {
   await button("중고 판매가 추천 보기").click();
   await text("추천 판매가 70,000원").waitFor();
   await button("기기 · 보증 정보").click();
-  await button("수리·교체 비교").click();
+  await page.getByRole("dialog").last().getByRole("button",{name:"수리·교체 비교",exact:true}).click();
   await waitForPanelClose(page);
   await button("판매 하자 수리 견적 30,000원 가져오기").click();
   await button("추천 판매가 70,000원 가져오기").click();

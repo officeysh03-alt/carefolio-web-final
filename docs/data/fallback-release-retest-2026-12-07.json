@@ -1,0 +1,769 @@
+{
+  "checkedDateKST": "2026-12-07",
+  "siteURL": "https://carefolio-capstone.netlify.app",
+  "publicCodeCommit": "b4730143ab99ce2a64399efeed4aac8cdf5ea5ae",
+  "anonymousBaseline": {
+    "at": "2026-12-07T15:06:18.2495879+09:00",
+    "siteHttp": 200,
+    "siteURL": "https://carefolio-capstone.netlify.app",
+    "bundle": "index-ddcc33a6d3e0f4daf8a83dd991d93c47.js",
+    "bundleSHA256": "3e74da91e0108cb8ed85e7c5a227ea08967a672ee4fc7bd5dc4f122a22dbf4ce",
+    "matchesLocal": true,
+    "githubAnonymousHttp": true,
+    "repoPrivate": false,
+    "publicCodeCommit": "b4730143ab99ce2a64399efeed4aac8cdf5ea5ae"
+  },
+  "localPreflight": {
+    "typecheckPassed": true,
+    "unitPassed": 201,
+    "unitTotal": 201,
+    "buildSHA256": "3e74da91e0108cb8ed85e7c5a227ea08967a672ee4fc7bd5dc4f122a22dbf4ce",
+    "newTestHarness": {
+      "origin": "http://127.0.0.1:8091",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "split explicit model field restored before registration",
+        "all three price/recommendation search links open model-specific queries",
+        "one user-selected stored reference and repair quote yield a 70,000 KRW reference estimate",
+        "reopened selected data transfers into editable repair/replacement comparison",
+        "corrected paper photo has known Logitech warranty estimate and unchanged original after reopening"
+      ],
+      "errors": [],
+      "searchDestinations": [
+        {
+          "label": "네이버에서 같은 모델의 국내 중고 가격 검색",
+          "query": "Logitech MX Keys S 키보드 중고 거래 가격"
+        },
+        {
+          "label": "네이버에서 모델명으로 부품 검색",
+          "query": "Logitech MX Keys S 키보드 호환 교체 부품 가격"
+        },
+        {
+          "label": "네이버에서 대체 제품 검색",
+          "query": "Logitech MX Keys S 키보드 동급 대체 제품 비교"
+        }
+      ],
+      "providerResponses": [
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        }
+      ],
+      "marketFixture": "503; synthetic user-confirmed reference, no actual market data"
+    },
+    "previousRegressionBundlesPassed": 5,
+    "previousRegressionBundlesTotal": 5
+  },
+  "productionReal": {
+    "mobile": {
+      "origin": "https://carefolio-capstone.netlify.app/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "split explicit model field restored before registration",
+        "all three price/recommendation search links open model-specific queries",
+        "one user-selected stored reference and repair quote yield a 70,000 KRW reference estimate",
+        "reopened selected data transfers into editable repair/replacement comparison",
+        "corrected paper photo has known Logitech warranty estimate and unchanged original after reopening"
+      ],
+      "errors": [],
+      "searchDestinations": [
+        {
+          "label": "네이버에서 같은 모델의 국내 중고 가격 검색",
+          "query": "Logitech MX Keys S 키보드 중고 거래 가격"
+        },
+        {
+          "label": "네이버에서 모델명으로 부품 검색",
+          "query": "Logitech MX Keys S 키보드 호환 교체 부품 가격"
+        },
+        {
+          "label": "네이버에서 대체 제품 검색",
+          "query": "Logitech MX Keys S 키보드 동급 대체 제품 비교"
+        }
+      ],
+      "providerResponses": [
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 200
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 200
+        }
+      ],
+      "marketFixture": "no network substitutions; synthetic user-confirmed reference"
+    },
+    "desktop": {
+      "origin": "https://carefolio-capstone.netlify.app/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        "split explicit model field restored before registration",
+        "all three price/recommendation search links open model-specific queries",
+        "one user-selected stored reference and repair quote yield a 70,000 KRW reference estimate",
+        "reopened selected data transfers into editable repair/replacement comparison"
+      ],
+      "errors": [],
+      "searchDestinations": [
+        {
+          "label": "네이버에서 같은 모델의 국내 중고 가격 검색",
+          "query": "Logitech MX Keys S 키보드 중고 거래 가격"
+        },
+        {
+          "label": "네이버에서 모델명으로 부품 검색",
+          "query": "Logitech MX Keys S 키보드 호환 교체 부품 가격"
+        },
+        {
+          "label": "네이버에서 대체 제품 검색",
+          "query": "Logitech MX Keys S 키보드 동급 대체 제품 비교"
+        }
+      ],
+      "providerResponses": [
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 200
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 200
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 200
+        }
+      ],
+      "marketFixture": "no network substitutions; synthetic user-confirmed reference"
+    },
+    "checksPassed": 9,
+    "checksTotal": 9,
+    "providerHttp": [
+      {
+        "function": "market-lookup",
+        "kind": "alternatives",
+        "http": 503,
+        "count": 2
+      },
+      {
+        "function": "market-lookup",
+        "kind": "parts",
+        "http": 503,
+        "count": 3
+      },
+      {
+        "function": "market-lookup",
+        "kind": "used",
+        "http": 200,
+        "count": 4
+      },
+      {
+        "function": "warranty-policy",
+        "kind": "model-policy",
+        "http": 200,
+        "count": 6
+      }
+    ],
+    "initialDesktopAttempt": {
+      "checksPassed": 2,
+      "result": "interrupted",
+      "reason": "Two equally named buttons in desktop menu and device dialog matched the unscoped test locator; test selector changed to the dialog. No product source change. Independent fresh-context retest passed.",
+      "pageErrors": []
+    }
+  },
+  "productionInjected503": {
+    "mobile": {
+      "origin": "https://carefolio-capstone.netlify.app/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "split explicit model field restored before registration",
+        "all three price/recommendation search links open model-specific queries",
+        "one user-selected stored reference and repair quote yield a 70,000 KRW reference estimate",
+        "reopened selected data transfers into editable repair/replacement comparison",
+        "corrected paper photo has known Logitech warranty estimate and unchanged original after reopening"
+      ],
+      "errors": [],
+      "searchDestinations": [
+        {
+          "label": "네이버에서 같은 모델의 국내 중고 가격 검색",
+          "query": "Logitech MX Keys S 키보드 중고 거래 가격"
+        },
+        {
+          "label": "네이버에서 모델명으로 부품 검색",
+          "query": "Logitech MX Keys S 키보드 호환 교체 부품 가격"
+        },
+        {
+          "label": "네이버에서 대체 제품 검색",
+          "query": "Logitech MX Keys S 키보드 동급 대체 제품 비교"
+        }
+      ],
+      "providerResponses": [
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "used",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "parts",
+          "http": 503
+        },
+        {
+          "function": "market-lookup",
+          "kind": "alternatives",
+          "http": 503
+        },
+        {
+          "function": "warranty-policy",
+          "kind": null,
+          "http": 503
+        }
+      ],
+      "marketFixture": "503; synthetic user-confirmed reference, no actual market data"
+    },
+    "checksPassed": 5,
+    "checksTotal": 5,
+    "note": "External function responses were intentionally fixed to HTTP 503 and external search pages mocked; the generated search destination and local features were inspected. This is not a real provider result."
+  },
+  "firstUseReal": {
+    "browser": "158.0.8127.108",
+    "start": "2026-12-07T06:07:30.504Z",
+    "end": "2026-12-07T06:08:14.119Z",
+    "mocks": false,
+    "casesPassed": 4,
+    "casesTotal": 4,
+    "manufacturerLinksReached": 8,
+    "manufacturerLinksTotal": 8,
+    "cases": [
+      {
+        "id": "desktop-split",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "split": true,
+        "result": "PASS",
+        "http": 200,
+        "parsed": {
+          "name": "로지텍 MX Keys S 무선 키보드",
+          "model": "MX Keys S",
+          "date": "2026-09-15",
+          "amount": "149000",
+          "keyboard": "true",
+          "logitech": "true"
+        },
+        "expectedWarrantyExpiry": "2027-09-15",
+        "externalDestinations": [
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          },
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          }
+        ],
+        "pageErrors": 0
+      },
+      {
+        "id": "desktop-single",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "split": false,
+        "result": "PASS",
+        "http": 200,
+        "parsed": {
+          "name": "로지텍 MX Keys S 무선 키보드",
+          "model": "MX Keys S",
+          "date": "2026-09-15",
+          "amount": "149000",
+          "keyboard": "true",
+          "logitech": "true"
+        },
+        "expectedWarrantyExpiry": "2027-09-15",
+        "externalDestinations": [
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          },
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          }
+        ],
+        "pageErrors": 0
+      },
+      {
+        "id": "mobile-split",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "split": true,
+        "result": "PASS",
+        "http": 200,
+        "parsed": {
+          "name": "로지텍 MX Keys S 무선 키보드",
+          "model": "MX Keys S",
+          "date": "2026-09-15",
+          "amount": "149000",
+          "keyboard": "true",
+          "logitech": "true"
+        },
+        "expectedWarrantyExpiry": "2027-09-15",
+        "externalDestinations": [
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          },
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          }
+        ],
+        "pageErrors": 0
+      },
+      {
+        "id": "mobile-single",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "split": false,
+        "result": "PASS",
+        "http": 200,
+        "parsed": {
+          "name": "로지텍 MX Keys S 무선 키보드",
+          "model": "MX Keys S",
+          "date": "2026-09-15",
+          "amount": "149000",
+          "keyboard": "true",
+          "logitech": "true"
+        },
+        "expectedWarrantyExpiry": "2027-09-15",
+        "externalDestinations": [
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          },
+          {
+            "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+            "center": "신도림센터"
+          }
+        ],
+        "pageErrors": 0
+      }
+    ]
+  },
+  "paperOcrReal": {
+    "at": "2026-12-07T06:08:15.573Z",
+    "browser": "158.0.8127.108",
+    "setup": "390x844 anonymous Chrome context per image; production default OCR; no network substitutions; no private documents",
+    "sampleCount": 16,
+    "exactNames": 4,
+    "wrongNames": 8,
+    "blankNames": 4,
+    "exactDates": 16,
+    "amountFieldAbsent": 16,
+    "recovery": {
+      "file": "S01-clear.jpg",
+      "correctedName": "모눈 K82 무선 키보드",
+      "correctedDate": "2026-01-14",
+      "expiry": "2027-01-14",
+      "persisted": true,
+      "sameOriginal": true
+    },
+    "rows": [
+      {
+        "file": "S01-clear.jpg",
+        "id": "S01",
+        "condition": "clear",
+        "expectedName": "모눈 K82 무선 키보드",
+        "expectedDate": "2026-01-14",
+        "seconds": 6.6,
+        "product": "모눈 《82 무선 키보드",
+        "date": "2026-01-14",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S01-tilted.jpg",
+        "id": "S01",
+        "condition": "tilted",
+        "expectedName": "모눈 K82 무선 키보드",
+        "expectedDate": "2026-01-14",
+        "seconds": 6.1,
+        "product": "2EK82 무선 키보드",
+        "date": "2026-01-14",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S02-clear.jpg",
+        "id": "S02",
+        "condition": "clear",
+        "expectedName": "소리결 H40 유선 헤드셋",
+        "expectedDate": "2026-02-21",
+        "seconds": 7.1,
+        "product": "소리결 HAO 유선 헤드셋",
+        "date": "2026-02-21",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S02-tilted.jpg",
+        "id": "S02",
+        "condition": "tilted",
+        "expectedName": "소리결 H40 유선 헤드셋",
+        "expectedDate": "2026-02-21",
+        "seconds": 6.1,
+        "product": "소리결 140 유선 헤드셋",
+        "date": "2026-02-21",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S03-clear.jpg",
+        "id": "S03",
+        "condition": "clear",
+        "expectedName": "라온 M7 무선 마우스",
+        "expectedDate": "2026-03-09",
+        "seconds": 6.2,
+        "product": "라온 M7 무선 마우스",
+        "date": "2026-03-09",
+        "nameExact": true,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S03-tilted.jpg",
+        "id": "S03",
+        "condition": "tilted",
+        "expectedName": "라온 M7 무선 마우스",
+        "expectedDate": "2026-03-09",
+        "seconds": 6.7,
+        "product": "라온 M7 무선 마우스",
+        "date": "2026-03-09",
+        "nameExact": true,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S04-clear.jpg",
+        "id": "S04",
+        "condition": "clear",
+        "expectedName": "바다 S2 외장 SSD",
+        "expectedDate": "2026-04-17",
+        "seconds": 6.6,
+        "product": "",
+        "date": "2026-04-17",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S04-tilted.jpg",
+        "id": "S04",
+        "condition": "tilted",
+        "expectedName": "바다 S2 외장 SSD",
+        "expectedDate": "2026-04-17",
+        "seconds": 6.2,
+        "product": "",
+        "date": "2026-04-17",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S05-clear.jpg",
+        "id": "S05",
+        "condition": "clear",
+        "expectedName": "누리 B3 블루투스 스피커",
+        "expectedDate": "2026-05-24",
+        "seconds": 6.6,
+        "product": "누리 B3 블루투스 스피커",
+        "date": "2026-05-24",
+        "nameExact": true,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S05-tilted.jpg",
+        "id": "S05",
+        "condition": "tilted",
+        "expectedName": "누리 B3 블루투스 스피커",
+        "expectedDate": "2026-05-24",
+        "seconds": 6.6,
+        "product": "누리 B3 블루투스 스피커",
+        "date": "2026-05-24",
+        "nameExact": true,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S06-clear.jpg",
+        "id": "S06",
+        "condition": "clear",
+        "expectedName": "하람 W2 웹캠",
+        "expectedDate": "2026-06-13",
+        "seconds": 5.1,
+        "product": "하람 \\/2 웹캠",
+        "date": "2026-06-13",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S06-tilted.jpg",
+        "id": "S06",
+        "condition": "tilted",
+        "expectedName": "하람 W2 웹캠",
+        "expectedDate": "2026-06-13",
+        "seconds": 6.1,
+        "product": "하람 \\2 웹캠",
+        "date": "2026-06-13",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S07-clear.jpg",
+        "id": "S07",
+        "condition": "clear",
+        "expectedName": "새봄 V24 모니터",
+        "expectedDate": "2026-07-26",
+        "seconds": 6.1,
+        "product": "새봄 \\24 모니터",
+        "date": "2026-07-26",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S07-tilted.jpg",
+        "id": "S07",
+        "condition": "tilted",
+        "expectedName": "새봄 V24 모니터",
+        "expectedDate": "2026-07-26",
+        "seconds": 7.1,
+        "product": "ME \\24 모니터",
+        "date": "2026-07-26",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S08-clear.jpg",
+        "id": "S08",
+        "condition": "clear",
+        "expectedName": "도담 C65 충전기",
+        "expectedDate": "2026-08-06",
+        "seconds": 6.6,
+        "product": "",
+        "date": "2026-08-06",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      },
+      {
+        "file": "S08-tilted.jpg",
+        "id": "S08",
+        "condition": "tilted",
+        "expectedName": "도담 C65 충전기",
+        "expectedDate": "2026-08-06",
+        "seconds": 9.1,
+        "product": "",
+        "date": "2026-08-06",
+        "nameExact": false,
+        "dateExact": true,
+        "amountFieldAbsent": true,
+        "pageErrors": []
+      }
+    ]
+  },
+  "limitations": [
+    "Actual supplier prices and availability are not guaranteed by HTTP success; used lookup returned responses, while parts and alternatives returned HTTP 503 during real trials. Search link navigation was verified, not the market listings or their accuracy.",
+    "The 16 synthetic photos are eight originals with clear and tilted variants. The result does not measure all real paper receipts. Direct modification and photo storage remain necessary.",
+    "Actual warranty eligibility, A/S appointment/repair, Web Push and cloud sync are not implemented or verified. No real receipt, transaction, account or customer data was used."
+  ]
+}
