@@ -249,6 +249,32 @@ export function matchesReferenceDevice(item: ReferencePrice, identity: Reference
     item.storageGB === identity.storageGB && (!matchGrade || item.grade === identity.grade);
 }
 
+/** Individual verified observations a user may explicitly reuse for a sale estimate.
+ * Excludes demo/expired/mismatched data and contradictory latest observations. */
+export function reusableSaleReferences(identity: ReferenceIdentity, observations: readonly ReferencePrice[], now = today()): ReferencePrice[] {
+  if (!isDate(now) || !identity.model.trim() ||
+    (identity.grade !== "good" && identity.grade !== "fair") ||
+    (!isPeripheralCategory(identity.category) && !identity.storageGB)) return [];
+  const groups = new Map<string, ReferencePrice[]>();
+  for (const item of parseReferencePrices(observations)) {
+    const age = daysUntil(now, item.observedAt)!;
+    if (item.sample || age < 0 || age > 30 || item.kind === "buyback" ||
+      !matchesReferenceDevice(item, identity, false)) continue;
+    const key = `${item.kind}:${item.sourceUrl}`;
+    const group = groups.get(key) ?? [];
+    group.push(item);
+    groups.set(key, group);
+  }
+  return [...groups.values()].flatMap(group => {
+    group.sort((a,b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
+    const first = group[0];
+    if (first.operation !== "working" || first.grade !== identity.grade ||
+      group.some(item => item.observedAt === first.observedAt &&
+        (item.price !== first.price || item.operation !== first.operation || item.grade !== first.grade))) return [];
+    return [first];
+  }).sort((a,b) => Number(b.kind === "sold") - Number(a.kind === "sold") || b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
+}
+
 function quartile(prices: number[], fraction: number) {
   const position = (prices.length - 1) * fraction;
   const left = Math.floor(position);

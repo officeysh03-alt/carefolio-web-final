@@ -3,6 +3,7 @@ import { HomePreview } from "./HomePreview";
 import { ReceiptPhotoArchive } from "./ReceiptPhotoArchive";
 import { ReferencePricesPanel } from "./ReferencePricesPanel";
 import { ReferenceCSVImport } from "./ReferenceCSVImport";
+import { recommendResalePrice, usableResaleComparable } from "./resale-estimate";
 import { deriveCareActions, hasPurchaseEvidence } from "./actions";
 import { uid, coverageItems, type CostComparison } from "./domain";
 import React, { useState } from "react";
@@ -1055,6 +1056,11 @@ export function Comparison(
   const [reason, setReason] = useState("");
   const [source, setSource] = useState("");
   const selected = p.data.devices.find((d) => d.id === p.deviceId);
+  const condition = selected?.profile?.resaleCondition;
+  const storedRepairQuote = condition?.level === "functional" && Number.isSafeInteger(condition.repairCostWon) && condition.repairCostWon! >= 0 ? condition.repairCostWon : undefined;
+  const references = p.data.referencePrices ?? [];
+  const resaleSuggestion = selected ? recommendResalePrice(selected, references, undefined, today(), usableResaleComparable(selected, references)?.priceWon) : undefined;
+  const domesticResale = resaleSuggestion?.status === "ready" && resaleSuggestion.currency === "KRW" ? resaleSuggestion : undefined;
   const [result, setResult] = useState<ReturnType<typeof compareCosts>>();
   const { width } = useWindowDimensions();
   const [comparisonBusy, setComparisonBusy] = useState(false);
@@ -1213,6 +1219,16 @@ export function Comparison(
               최근 수리비 가져오기
             </Button>
           ) : null}
+          {storedRepairQuote !== undefined && (
+            <Button small variant="secondary" onPress={() => {
+              setRepair(String(storedRepairQuote)); setItemized(false); setParts(""); setServiceFee("");
+              if (condition?.details) setReason(condition.details);
+              setSource(previous => [previous, "판매 상태에 기록한 확인 수리 견적"].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(" / "));
+              setResult(undefined);
+            }}>
+              판매 하자 수리 견적 {money(storedRepairQuote)}원 가져오기
+            </Button>
+          )}
           <Field
             label="고장 증상 · 교체 부품"
             value={reason}
@@ -1302,6 +1318,15 @@ export function Comparison(
             number
             placeholder="판매 계획이 없으면 0"
           />
+          {domesticResale && (
+            <Button small variant="secondary" onPress={() => {
+              setResale(String(domesticResale.suggested));
+              setSource(previous => [previous, `추천 판매가 참고 (${domesticResale.basisLabel})`].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(" / "));
+              setResult(undefined);
+            }}>
+              추천 판매가 {money(domesticResale.suggested)}원 가져오기
+            </Button>
+          )}
           <Field
             label="가격 출처 · 확인일 (선택)"
             value={source}

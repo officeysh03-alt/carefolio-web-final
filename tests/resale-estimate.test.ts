@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { recommendResalePrice } from "../src/resale-estimate.ts";
+import { recommendResalePrice, reusableDeviceReferences, usableResaleComparable } from "../src/resale-estimate.ts";
+import { researchItem, researchKey } from "../src/product-research.ts";
 import { defaultSettings, validateBackup, type Device } from "../src/domain.ts";
 import { defaultProfile, type ResaleCondition } from "../src/profile.ts";
 import type { ReferencePrice } from "../src/reference-prices.ts";
@@ -53,6 +54,19 @@ function ref(
   };
 }
 const refs = [ref("a", 90000), ref("b", 100000), ref("c", 110000)];
+
+test("a selected source-backed comparison keeps its check date and invalidates stale or changed evidence", () => {
+  const d = device({level:"functional", repairCostWon: 30000});
+  const source = ref("selected", 100000, {observedAt:"2026-11-30"});
+  const ineligible = [ref("sample", 1, {sample:true}), ref("old", 1, {observedAt:"2026-10-01"}), ref("wrong", 1, {storageGB:256}), ref("broken", 1, {operation:"broken"}), ref("buyback", 1, {kind:"buyback"})];
+  assert.deepEqual(reusableDeviceReferences(d, [source,...ineligible],today).map(r=>r.id), [source.id]);
+  d.profile!.resaleComparable = {identityKey:researchKey(researchItem(d)!),grade:"good",priceWon:source.price,checkedAt:source.observedAt,referenceId:source.id};
+  assert.equal(usableResaleComparable(d,[source],today)?.checkedAt, "2026-11-30");
+  const r = recommendResalePrice(d,[source],undefined,today,usableResaleComparable(d,[source],today)?.priceWon);
+  assert.equal(ready(r).suggested, 70000);
+  for (const set of [[], [{...source,price:200000}], [source,{...source,id:"conflict",operation:"broken" as const}], [source,{...source,id:"later",observedAt:today,operation:"broken" as const}]]) assert.equal(usableResaleComparable(d,set,today),undefined);
+  assert.equal(usableResaleComparable(d,[source],"2027-01-01"),undefined);
+});
 
 test("restored references preserve operating condition and legacy prices remain unverified", () => {
   const restored = validateBackup({

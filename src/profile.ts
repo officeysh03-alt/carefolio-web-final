@@ -28,6 +28,7 @@ export type ResaleComparable = {
   grade: ProfileGrade;
   priceWon: number;
   checkedAt: string;
+  referenceId?: string;
 };
 export type DeviceProfile = {
   storageGB?: number;
@@ -53,7 +54,7 @@ const profileGrades: ProfileGrade[] = ["good", "fair", "damaged", "unknown"];
 
 function validResaleComparable(input: unknown): input is ResaleComparable {
   if (!input || typeof input !== "object" || Array.isArray(input)) return false;
-  const { identityKey, grade, priceWon, checkedAt } = input as ResaleComparable;
+  const { identityKey, grade, priceWon, checkedAt, referenceId } = input as ResaleComparable;
   return (
     typeof identityKey === "string" &&
     identityKey.length <= 320 &&
@@ -62,7 +63,8 @@ function validResaleComparable(input: unknown): input is ResaleComparable {
     Number.isSafeInteger(priceWon) &&
     priceWon > 0 &&
     priceWon <= 1e9 &&
-    validDate(checkedAt)
+    validDate(checkedAt) &&
+    (referenceId === undefined || (typeof referenceId === "string" && !!referenceId.trim() && referenceId.length <= 200))
   );
 }
 

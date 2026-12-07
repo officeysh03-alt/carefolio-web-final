@@ -1,5 +1,5 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": { "strict": true, "allowImportingTsExtensions": true },
-  "exclude": ["node_modules", "dist", "public/pdfjs", "tests"]
+  "exclude": ["node_modules", "dist", "public/pdfjs", "tests", "qa", "output"]
 }

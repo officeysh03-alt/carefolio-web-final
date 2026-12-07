@@ -14,6 +14,21 @@ export type ResearchItem = Pick<
 > & { storageGB?: number };
 export const marketKinds = ["used", "parts", "alternatives"] as const;
 export type MarketKind = (typeof marketKinds)[number];
+
+/** Search links use only the validated research identity, not a receipt or nickname. */
+export function domesticSearchQuery(item: ResearchItem, kind: MarketKind) {
+  const brand = item.brand === "기타" ? "" : item.brand;
+  const model = item.model.trim();
+  const identity = brand && !model.toLowerCase().includes(brand.toLowerCase())
+    ? `${brand} ${model}` : model;
+  const category: Record<Device["category"], string> = {
+    keyboard: "키보드", audio: "오디오", phone: "스마트폰", laptop: "노트북",
+    tablet: "태블릿", appliance: "가전", other: "",
+  };
+  const capacity = item.storageGB && !/\d+\s*(GB|TB)\b/i.test(model) ? `${item.storageGB}GB` : "";
+  const purpose = kind === "used" ? "중고 거래 가격" : kind === "parts" ? "호환 교체 부품 가격" : "동급 대체 제품 비교";
+  return [identity, category[item.category], capacity, purpose].filter(Boolean).join(" ");
+}
 type Listing = {
   title: string;
   price: number;

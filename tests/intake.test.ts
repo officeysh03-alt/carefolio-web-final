@@ -16,6 +16,36 @@ test("paper receipts propose only a name and a valid transaction date", () => {
   assert.deepEqual(extractPaperReceipt("구매일: 2024-01-01\n구매일: 2024-01-02"),{});
 });
 
+test("paper receipts read quantity-first and item-name layouts without saving amounts or ambiguous quantities", () => {
+  for (const [header, row] of [
+    ["품목명 수량 단가 금액", "무선 키보드 1 29,000 29,000"],
+    ["상품명 수량 금액", "무선 키보드 1 29,000"],
+    ["판매 내역", "품목명: 무선 키보드"],
+  ]) assert.deepEqual(extractPaperReceipt(`${header}\n${row}\n합계 29,000\n거래일자: 2024-10-02`), {productName: "무선 키보드", purchaseDate: "2024-10-02"});
+  for (const [header, row] of [
+    ["품목명 수량 단가 금액", "무선 키보드 2 29,000 58,000"],
+    ["상품명 단가 수량 금액", "무선 키보드 29,000 2 58,000"],
+    ["상품명 수량 금액", "무선 키보드 1 29,000\n헤드셋 1 50,000"],
+  ]) assert.equal(extractPaperReceipt(`${header}\n${row}\n합계 58,000`).productName, undefined);
+});
+
+test("known exact Logitech paper names use sourced new-product policies with manual duration overriding", () => {
+  const purchaseDate = "2024-10-02";
+  assert.deepEqual(paperWarrantyEstimate({productName: "로지텍 MX Keys S 무선 키보드", purchaseDate}), {expiry: "2025-10-02", basis: "policy"});
+  assert.deepEqual(paperWarrantyEstimate({productName: "Logitech G435 LIGHTSPEED 헤드셋", purchaseDate}), {expiry: "2026-10-02", basis: "policy"});
+  assert.deepEqual(paperWarrantyEstimate({productName: "로지텍 MX Keys S", purchaseDate, warrantyMonths: 6}), {expiry: "2025-04-02", basis: "period"});
+  for (const productName of ["MX Keys S", "로지텍 MX Keys S 케이스", "중고 로지텍 MX Keys S", "로지텍 미확인 모델"]) assert.equal(paperWarrantyEstimate({productName, purchaseDate}), undefined);
+});
+
+test("model labels without a colon accept only an explicit plausible model candidate", () => {
+  for (const method of ["label", "order"] as const) {
+    for (const value of ["모델명 A3047", "Model No.\nA3047", "모델번호:\nA3047"]) assert.equal(normalizeIntake(value, method).fields.model, "A3047");
+    assert.equal(normalizeIntake("모델명\nMX Keys S", method).fields.model, "MX Keys S");
+    for (const value of ["모델명\n일련번호 ABC123", "Model\nOrder ABC123", "모델번호\n2024-10-02", "Model\n1234567890", "모델명\n상품명: ABC123", "모델명 A3047\n모델번호 A3048"]) assert.equal(normalizeIntake(value, method).fields.model, undefined, value);
+  }
+  assert.equal(normalizeIntake("모델명\nA3047\n구매일: 2024-10-02", "label").fields.purchaseDate, undefined);
+});
+
 test("paper POS headers need a terminal, a valid transaction timestamp and consistent dates", () => {
   const till = "[POS 0123] ~~ 2024.02,29 19:56:02";
   assert.equal(extractPaperReceipt(till).purchaseDate, "2024-02-29");

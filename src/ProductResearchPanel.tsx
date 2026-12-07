@@ -10,6 +10,7 @@ import type { ResaleComparable } from "./profile";
 import type { ReferencePrice } from "./reference-prices";
 import {
   cachedResearch,
+  domesticSearchQuery,
   researchItem,
   researchKey,
   refreshResearch,
@@ -296,6 +297,12 @@ export function ProductResearchPanel({
                 }
                 notify={notify}
               />
+              <Source
+                label="네이버에서 같은 모델의 국내 중고 가격 검색"
+                url={"https://search.naver.com/search.naver?query=" + encodeURIComponent(domesticSearchQuery(item, "used"))}
+                notify={notify}
+              />
+              <Txt size={14} color={C.muted}>검색 결과에서 모델·구성·작동 상태와 거래 여부를 확인한 뒤 참고가격으로 등록해 주세요.</Txt>
               {!!result?.domestic.refurbished?.length && (
                 <>
                   <Txt weight="700">국내 제조사 리퍼 판매가</Txt>
@@ -333,10 +340,11 @@ export function ProductResearchPanel({
               <Source
                 label={section === "parts" ? "네이버에서 모델명으로 부품 검색" : "네이버에서 대체 제품 검색"}
                 url={"https://search.naver.com/search.naver?query=" + encodeURIComponent(
-                  item.model + (section === "parts" ? " 부품" : " 대체 제품 비교"),
+                  domesticSearchQuery(item, section),
                 )}
                 notify={notify}
               />
+              <Txt size={14} color={C.muted}>{section === "parts" ? "검색 결과의 호환 모델번호·부품 종류와 배송비를 판매처에서 확인해 주세요." : "검색 결과에서 용도·연결 방식·규격·예산을 비교해 주세요. 호환이나 적합성을 보장하지 않아요."}</Txt>
             </>
           )}
           {result?.storeOffline && (

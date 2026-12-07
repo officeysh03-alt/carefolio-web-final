@@ -1,13 +1,32 @@
 import { daysUntil, isDate, today, type Device } from "./domain.ts";
 import {
   researchItem,
+  researchKey,
   type Research,
   type ResearchItem,
 } from "./product-research.ts";
 import {
   summarizeReferencePrices,
+  reusableSaleReferences,
   type ReferencePrice,
 } from "./reference-prices.ts";
+
+/** Respect the stored check date and invalidate selections whose evidence changed. */
+export function reusableDeviceReferences(device: Device, references: readonly ReferencePrice[], now = today()) {
+  const item = researchItem(device);
+  return item ? reusableSaleReferences({model: item.model, category: item.category, storageGB: item.storageGB,
+    grade: device.profile?.grade === "good" || device.profile?.grade === "fair" ? device.profile.grade : undefined}, references, now) : [];
+}
+
+export function usableResaleComparable(device: Device, references: readonly ReferencePrice[], now = today()) {
+  const saved = device.profile?.resaleComparable;
+  const item = researchItem(device);
+  if (!saved || !item || saved.identityKey !== researchKey(item) || saved.grade !== device.profile?.grade) return undefined;
+  const age = daysUntil(now, saved.checkedAt);
+  if (age === undefined || age < 0 || age > 30) return undefined;
+  if (saved.referenceId && !reusableDeviceReferences(device, references, now).some(ref => ref.id === saved.referenceId && ref.price === saved.priceWon && ref.observedAt === saved.checkedAt)) return undefined;
+  return saved;
+}
 
 type NoEstimate = {
   status:

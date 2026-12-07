@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   knownReceiptModel,
+  domesticSearchQuery,
   refreshedWarranty,
   researchItem,
   researchKey,
@@ -23,6 +24,15 @@ const keyboard: Device = {
   repairs: [],
   warranty: [],
 };
+test("domestic price and replacement searches use only model identity and capacity", () => {
+  const item = researchItem(keyboard)!;
+  assert.equal(domesticSearchQuery(item, "used"), "Logitech MX Keys S 키보드 중고 거래 가격");
+  assert.equal(domesticSearchQuery(item, "parts"), "Logitech MX Keys S 키보드 호환 교체 부품 가격");
+  assert.equal(domesticSearchQuery(item, "alternatives"), "Logitech MX Keys S 키보드 동급 대체 제품 비교");
+  const phone = {...item, model: "Galaxy S24", name: "PRIVATE", category: "phone" as const, brand: "Samsung" as const, storageGB: 256};
+  assert.equal(domesticSearchQuery(phone, "used"), "Samsung Galaxy S24 스마트폰 256GB 중고 거래 가격");
+  assert.doesNotMatch(domesticSearchQuery({...phone, model: "Samsung Galaxy S24 256GB"}, "parts"), /Samsung Samsung|256GB.*256GB|PRIVATE/);
+});
 test("an AirPods receipt can supply the model without sending accessory titles or conflicting generations", () => {
   assert.deepEqual(knownReceiptModel("애플 에어팟 프로 2세대 (A3047)"), {
     model: "AirPods Pro 2 · A3047",

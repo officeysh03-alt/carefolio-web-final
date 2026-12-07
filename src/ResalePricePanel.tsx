@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { View } from "react-native";
-import { daysUntil, money, parseWonInput, today, type Device } from "./domain";
-import { recommendResalePrice } from "./resale-estimate";
+import { money, parseWonInput, today, type Device } from "./domain";
+import { recommendResalePrice, reusableDeviceReferences, usableResaleComparable } from "./resale-estimate";
 import { resaleConditionLabels, type ResaleComparable } from "./profile";
 import type { Research } from "./product-research";
-import type { ReferencePrice } from "./reference-prices";
+import { referencePriceKindLabels, type ReferencePrice } from "./reference-prices";
 import { Button, C, Card, Field, Row, Txt } from "./ui";
 
 type Props = {
@@ -42,9 +42,8 @@ export function ResalePricePanel({
     !!saved &&
     saved.identityKey === identityKey &&
     saved.grade === profile?.grade;
-  const age = sameItem && daysUntil(now, saved.checkedAt);
-  const usable =
-    typeof age === "number" && age >= 0 && age <= 30 ? saved : undefined;
+  const usable = usableResaleComparable(device, references, now);
+  const candidates = reusableDeviceReferences(device, references, now);
   const [draft, setDraft] = useState(usable ? String(usable.priceWon) : "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -53,9 +52,9 @@ export function ResalePricePanel({
     () => recommendResalePrice(device, references, market, now, manualPrice),
     [device, references, market, now, manualPrice],
   );
-  async function change(clear: boolean) {
+  async function change(clear: boolean, reference?: ReferencePrice) {
     if (saving || !profile) return;
-    const price = parseWonInput(draft);
+    const price = reference?.price ?? parseWonInput(draft);
     if (!clear && (price === undefined || price <= 0 || price > 1e9)) {
       setError("비교 가격은 1원부터 10억 원까지 원 단위로 입력해 주세요.");
       return;
@@ -70,7 +69,8 @@ export function ResalePricePanel({
               priceWon: price!,
               identityKey,
               grade: profile.grade,
-              checkedAt: now,
+              checkedAt: reference?.observedAt ?? now,
+              ...(reference ? {referenceId: reference.id} : {}),
             },
       );
       setDraft(clear ? "" : String(price));
@@ -149,8 +149,7 @@ export function ResalePricePanel({
           )}
           {sameItem && !usable && (
             <Txt size={14}>
-              저장한 가격의 확인일이 유효 기간을 벗어났어요. 최근 가격을 확인해
-              주세요.
+              저장한 가격의 유효 기간이 끝났거나 참고자료가 변경됐어요. 최근 가격을 다시 확인해 주세요.
             </Txt>
           )}
           {error && (
@@ -173,6 +172,20 @@ export function ResalePricePanel({
               </Button>
             )}
           </Row>
+          {!!candidates.length && (
+            <View style={{ gap: 9 }}>
+              <Txt weight="600">저장한 참고가격 재사용</Txt>
+              <Txt size={14} color={C.muted}>같은 모델·구성·외관의 정상 작동품 자료만 표시해요. 직접 확인하고 선택하면 원래 확인일을 유지해 비교에 사용해요.</Txt>
+              {candidates.slice(0, 5).map(ref => (
+                <View key={ref.id} style={{ gap: 4, padding: 8, borderRadius: 8, backgroundColor: C.softBlue }}>
+                  <Txt>{referencePriceKindLabels[ref.kind]} {money(ref.price)}원 · {ref.source} · {ref.observedAt}</Txt>
+                  <Button small variant="secondary" disabled={saving || usable?.referenceId === ref.id} onPress={() => change(false, ref)}>
+                    {usable?.referenceId === ref.id ? "적용된 참고가격" : `${money(ref.price)}원 참고가격 적용`}
+                  </Button>
+                </View>
+              ))}
+            </View>
+          )}
         </View>
       )}
     </Card>

@@ -47,6 +47,36 @@ const serialLabels = new Set([
   "s/n",
 ]);
 const keyOf = (value: string) => value.replace(/\s/g, "").toLowerCase();
+
+// Label photos and copied invoices can lose the colon or wrap the value.
+// Only an explicit model heading may supply a loose model candidate. Never
+// consume another field, a serial/order number or an arbitrary next line.
+function normalizeModelRows(rows: string[]): string[] {
+  const result: string[] = [];
+  const heading = /^(?:모델\s*(?:명|번호)|model\s*(?:name|number|no\.?)?)(?=\s|:|$)(.*)$/i;
+  const validCandidate = (value: string) =>
+    /^[\p{L}\p{N}][\p{L}\p{N} ._()+-]{1,99}$/u.test(value) &&
+    !/^(?:일련번호|시리얼|구매|결제|주문|제조사|브랜드|상품명|제품명|단가|수량|전화|주소|serial|s\/n|brand|manufacturer|product|date|order|model|qty|price|total)(?:\s|$)/i.test(value) &&
+    !/\d{9,}|\b20\d{2}[-.]\d{1,2}[-.]\d{1,2}\b/.test(value) &&
+    (/[a-z]/i.test(value) && /\d/.test(value) || /^MX\s+Keys\s+(?:S|Mini)$/i.test(value));
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const match = heading.exec(row);
+    if (!match) { result.push(row); continue; }
+    const rest = match[1].trim();
+    if (rest.startsWith(":") && rest.length > 1) { result.push(row); continue; }
+    const candidate = rest && rest !== ":" ? rest : rows[i + 1] ?? "";
+    if (validCandidate(candidate)) {
+      result.push(`모델명: ${candidate}`);
+      if (!rest || rest === ":") i++;
+    } else {
+      // Preserve empty model labels so duplicate or conflicting fields stay
+      // ambiguous rather than silently selecting a later entry.
+      result.push("모델명:");
+    }
+  }
+  return result;
+}
 const manufacturerLabels = new Set([
   "제조사",
   "제조업체",
@@ -115,10 +145,11 @@ export function normalizeIntake(
   if (normalized.length > 30000)
     throw new Error("정리한 입력 원문은 30,000자 이하로 보내 주세요.");
 
-  const rows =
+  const rows = normalizeModelRows(
     method === "label"
-      ? normalized.split("\n").map((line) => line.trim())
-      : receiptRows(normalized);
+      ? normalized.split("\n").map((line) => line.trim()).filter(Boolean)
+      : receiptRows(normalized),
+  );
   const labels = rows.flatMap((line) => {
     const match = line.match(/^([^:]+):[ \t]*(.*)$/);
     return match ? [{ key: keyOf(match[1]), value: match[2].trim() }] : [];

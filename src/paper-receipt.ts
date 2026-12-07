@@ -39,7 +39,7 @@ export function isPaperReceipt(receipt?: Receipt): boolean {
 }
 
 const nameLabel =
-  /^(?:상\s*품(?:\s*명)?|제\s*품(?:\s*명)?|품\s*명|product(?:\s*name)?)(?:\s*[:：]\s*|\s+|$)(.*)$/i;
+  /^(?:상\s*품(?:\s*명)?|제\s*품(?:\s*명)?|품\s*(?:목\s*)?명|product(?:\s*name)?)(?:\s*[:：]\s*|\s+|$)(.*)$/i;
 const columnHeader =
   /^(?:상품명|제품명|품명|품목명|상품코드|상품내역|품목내역).*(?:수량|단가|금액|가격)/;
 const stopRow =
@@ -72,14 +72,21 @@ function readProduct(rows: string[]): string | undefined {
     columnHeader.test(row.replace(/\s/g, "")),
   );
   if (header === -1) return undefined;
+  const headings = rows[header].replace(/\s/g, "");
+  const quantity = headings.indexOf("수량");
+  const unitPrice = headings.indexOf("단가");
+  // Use the printed column order, not a number inferred from the item name.
+  const quantityFirst = quantity >= 0 && (unitPrice < 0 || quantity < unitPrice);
   const items: string[] = [];
   for (let index = header + 1; index < rows.length; index++) {
     const row = rows[index];
     if (stopRow.test(row.replace(/\s/g, ""))) break;
     if (/^[-=*_·\s]+$/.test(row)) continue;
-    const item = row.match(
-      /^(?:\d+[.)]\s*)?(.+?)\s+[\d,]+(?:원)?\s+\d+(?:\s+[\d,]+(?:원)?)?$/,
-    );
+    const item = quantityFirst
+      ? row.match(unitPrice >= 0
+          ? /^(?:\d+[.)]\s*)?(.+?)\s+1\s+[\d,.]+(?:원)?\s+[\d,.]+(?:원)?$/
+          : /^(?:\d+[.)]\s*)?(.+?)\s+1\s+[\d,.]+(?:원)?$/)
+      : row.match(/^(?:\d+[.)]\s*)?(.+?)\s+[\d,.]+(?:원)?\s+1(?:\s+[\d,.]+(?:원)?)?$/);
     if (item && /[\p{L}]/u.test(item[1])) {
       items.push(item[1].trim());
     } else {
@@ -213,11 +220,14 @@ export function paperWarrantyEstimate(
     : galaxy.test(model)
       ? "Samsung"
       : undefined;
-  if (!brand) return undefined;
+  // Use the same already-sourced Korean new-product policies as device
+  // registration, but require an explicit maker and exact supported name.
+  const logitech = /^(?:로지텍|logitech)\s+(?:MX\s+Keys\s+(?:S|Mini)(?:\s+(?:무선\s*)?키보드)?|(?:G435|PRO X 2)(?:\s+LIGHTSPEED)?(?:\s+(?:무선\s*)?(?:게이밍\s*)?헤드셋)?)$/i.test(model);
+  if (!brand && !logitech) return undefined;
   const main = inferWarranty({
-    brand,
+    brand: brand ?? "Logitech",
     model,
-    category: "phone",
+    category: brand ? "phone" : /MX\s+Keys/i.test(model) ? "keyboard" : "audio",
     country: "대한민국",
     condition: "new",
     purchaseDate,
