@@ -1,0 +1,267 @@
+{
+  "dateKST": "2026-12-07",
+  "site": "https://carefolio-capstone.netlify.app",
+  "publicSourceCommit": "cfb88f37860e2d01f51fefef44a4569ccb339862",
+  "browser": "158.0.8127.108",
+  "productionBundleSHA256": "7f17d38b3e41f80508fadc0cb5f17465ce7d61c99f404c28c96d38a8fee166fe",
+  "localBundleSHA256": "7f17d38b3e41f80508fadc0cb5f17465ce7d61c99f404c28c96d38a8fee166fe",
+  "policyResponse": {
+    "http": 200,
+    "status": "ok",
+    "years": 1
+  },
+  "startedAt": "2026-12-07T02:06:34.162Z",
+  "finishedAt": "2026-12-07T02:07:01.480Z",
+  "method": "서로 독립된 Chrome 세션, 가상 네이버쇼핑 주문을 온라인 영수증 텍스트에 붙여넣기, 실제 Netlify 및 제조사 페이지. 모바일은 터치 화면 재현.",
+  "local": {
+    "unitPassed": 196,
+    "firstUseCasesPassed": 4,
+    "additionalBrowserSuitesPassed": [
+      "home-preview",
+      "registration-draft",
+      "evidence",
+      "peripheral-service",
+      "product-research",
+      "device-navigation"
+    ]
+  },
+  "baseline": {
+    "twoLine": "이름 공란, 종류 기타, 별명만 보충하면 예상 보증일 누락",
+    "mobileAfterSampleRegistrationTopY": 816,
+    "mobileAfterSaveDeviceCardTopY": 1056,
+    "origin": "2026-12-07 수정 전 운영 QA"
+  },
+  "cases": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "format": "다음 줄 상품명",
+      "result": "PASS",
+      "http": 200,
+      "startedAt": "2026-12-07T02:06:34.347Z",
+      "finishedAt": "2026-12-07T02:06:41.747Z",
+      "initialCookies": 0,
+      "initialSavedOrigins": 0,
+      "parsed": {
+        "name": "로지텍 MX Keys S 무선 키보드",
+        "model": "MX Keys S",
+        "date": "2026-09-15",
+        "amount": "149000",
+        "keyboard": "true",
+        "logitech": "true"
+      },
+      "expectedWarrantyExpiry": "2027-09-15",
+      "afterReloadVerified": true,
+      "visibleWithoutScrolling": {
+        "fromSample": {
+          "label": "내 기기 등록하고 A/S 확인하기",
+          "y": 408
+        },
+        "afterSave": {
+          "label": "등록한 기기 상세 보기",
+          "y": 88
+        },
+        "fromDetail": {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "y": 310
+        }
+      },
+      "externalDestinations": [
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        },
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "format": "같은 줄 상품명",
+      "result": "PASS",
+      "http": 200,
+      "startedAt": "2026-12-07T02:06:41.902Z",
+      "finishedAt": "2026-12-07T02:06:48.350Z",
+      "initialCookies": 0,
+      "initialSavedOrigins": 0,
+      "parsed": {
+        "name": "로지텍 MX Keys S 무선 키보드",
+        "model": "MX Keys S",
+        "date": "2026-09-15",
+        "amount": "149000",
+        "keyboard": "true",
+        "logitech": "true"
+      },
+      "expectedWarrantyExpiry": "2027-09-15",
+      "afterReloadVerified": true,
+      "visibleWithoutScrolling": {
+        "fromSample": {
+          "label": "내 기기 등록하고 A/S 확인하기",
+          "y": 408
+        },
+        "afterSave": {
+          "label": "등록한 기기 상세 보기",
+          "y": 88
+        },
+        "fromDetail": {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "y": 310
+        }
+      },
+      "externalDestinations": [
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        },
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "format": "다음 줄 상품명",
+      "result": "PASS",
+      "http": 200,
+      "startedAt": "2026-12-07T02:06:48.514Z",
+      "finishedAt": "2026-12-07T02:06:55.212Z",
+      "initialCookies": 0,
+      "initialSavedOrigins": 0,
+      "parsed": {
+        "name": "로지텍 MX Keys S 무선 키보드",
+        "model": "MX Keys S",
+        "date": "2026-09-15",
+        "amount": "149000",
+        "keyboard": "true",
+        "logitech": "true"
+      },
+      "expectedWarrantyExpiry": "2027-09-15",
+      "afterReloadVerified": true,
+      "visibleWithoutScrolling": {
+        "fromSample": {
+          "label": "내 기기 등록하고 A/S 확인하기",
+          "y": 540
+        },
+        "afterSave": {
+          "label": "등록한 기기 상세 보기",
+          "y": 78
+        },
+        "fromDetail": {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "y": 352
+        }
+      },
+      "externalDestinations": [
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        },
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "format": "같은 줄 상품명",
+      "result": "PASS",
+      "http": 200,
+      "startedAt": "2026-12-07T02:06:55.409Z",
+      "finishedAt": "2026-12-07T02:07:01.472Z",
+      "initialCookies": 0,
+      "initialSavedOrigins": 0,
+      "parsed": {
+        "name": "로지텍 MX Keys S 무선 키보드",
+        "model": "MX Keys S",
+        "date": "2026-09-15",
+        "amount": "149000",
+        "keyboard": "true",
+        "logitech": "true"
+      },
+      "expectedWarrantyExpiry": "2027-09-15",
+      "afterReloadVerified": true,
+      "visibleWithoutScrolling": {
+        "fromSample": {
+          "label": "내 기기 등록하고 A/S 확인하기",
+          "y": 540
+        },
+        "afterSave": {
+          "label": "등록한 기기 상세 보기",
+          "y": 78
+        },
+        "fromDetail": {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "y": 352
+        }
+      },
+      "externalDestinations": [
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        },
+        {
+          "label": "로지텍 A/S 센터 위치·이용 안내",
+          "title": "내방센터 정보 - 한국 – Logitech 지원 + 다운로드",
+          "url": "https://support.logi.com/hc/ko/articles/360023351173-%EB%82%B4%EB%B0%A9%EC%84%BC%ED%84%B0-%EC%A0%95%EB%B3%B4-%ED%95%9C%EA%B5%AD",
+          "center": "신도림센터"
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "limitations": [
+    "실물 휴대전화나 참여자 기반 사용성 연구는 포함하지 않음",
+    "실제 수리 접수와 보증 자격 판정은 하지 않음",
+    "사진 OCR 및 PDF 업로드는 이번 운영 재검사에서 제외",
+    "등록 확인 양식의 저장 버튼까지 스크롤하는 동작은 유지"
+  ],
+  "testNote": "최초 운영 시도 중 외부 공식 사이트 언어 재전환으로 화면 캡처가 두 번 끊겨, 최종 문서와 센터명을 다시 확인하도록 검사를 보완한 후 네 조합 모두 새 세션에서 재실행함.",
+  "sequentialRegistration": {
+    "sameSession": true,
+    "cards": [
+      {
+        "start": "가격 예시 보기",
+        "name": "집에서 쓰는 키보드",
+        "expiry": "2027.02.15"
+      },
+      {
+        "start": "보증 예시 보기",
+        "name": "작업실 키보드",
+        "expiry": "2027.02.16"
+      }
+    ],
+    "distinctDevices": true
+  }
+}

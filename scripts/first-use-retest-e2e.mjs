@@ -98,32 +98,57 @@ async function manufacturer(page, control, row, dir, id) {
     control.click(),
   ]);
   try {
-    await pop.waitForLoadState("domcontentloaded", { timeout: 45000 });
-    const url = new URL(pop.url());
-    assert.equal(url.protocol, "https:");
-    assert.equal(url.hostname, "support.logi.com");
-    assert.match(url.pathname, /\/hc\/ko\/articles\/360023351173/);
-    await pop
-      .getByRole("heading", { name: /내방센터 정보.*한국/ })
-      .first()
-      .waitFor({ timeout: 20000 });
-    const center = pop.getByText(/신도림센터/).first();
-    await center.waitFor({ timeout: 20000 });
-    const title = await pop.title();
-    assert.match(title, /내방센터 정보.*한국/);
-    await center.scrollIntoViewIfNeeded();
-    await pop.screenshot({ path: path.join(dir, id + ".png") });
-    row.external.push({
-      id,
-      label,
-      url: url.href,
-      title,
-      center: "신도림센터",
-      screenshot: id + ".png",
-    });
+    // The manufacturer can replace the document once to apply the ko locale.
+    // Re-invoke the DOM observations on that new document; do not re-click the app.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await inspectManufacturer(pop, row, dir, id, label);
+        break;
+      } catch (error) {
+        if (
+          attempt >= 2 ||
+          !/not attached|context was destroyed|because of a navigation|frame was detached/i.test(
+            error.message,
+          )
+        )
+          throw error;
+      }
+    }
   } finally {
     await pop.close();
   }
+}
+
+async function inspectManufacturer(pop, row, dir, id, label) {
+  await pop.waitForLoadState("domcontentloaded", { timeout: 45000 });
+  await pop.waitForURL(
+    (url) =>
+      url.hostname === "support.logi.com" &&
+      url.pathname.includes("/hc/ko/articles/360023351173"),
+    { waitUntil: "domcontentloaded", timeout: 20000 },
+  );
+  const url = new URL(pop.url());
+  assert.equal(url.protocol, "https:");
+  assert.equal(url.hostname, "support.logi.com");
+  assert.match(url.pathname, /\/hc\/ko\/articles\/360023351173/);
+  await pop
+    .getByRole("heading", { name: /내방센터 정보.*한국/ })
+    .first()
+    .waitFor({ timeout: 20000 });
+  const center = pop.getByText(/신도림센터/).first();
+  await center.waitFor({ timeout: 20000 });
+  const title = await pop.title();
+  assert.match(title, /내방센터 정보.*한국/);
+  await center.scrollIntoViewIfNeeded();
+  await pop.screenshot({ path: path.join(dir, id + ".png") });
+  row.external.push({
+    id,
+    label,
+    url: url.href,
+    title,
+    center: "신도림센터",
+    screenshot: id + ".png",
+  });
 }
 
 async function run(viewportName, viewport, split) {
