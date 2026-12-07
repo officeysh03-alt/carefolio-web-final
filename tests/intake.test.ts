@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { normalizeIntake, type InputMethod } from "../src/intake.ts";
-import { parseReceipt } from "../src/domain.ts";
+import { inferWarranty, parseReceipt } from "../src/domain.ts";
+import { registrationProduct } from "../src/product-research.ts";
 import { nonDeviceReceiptReason } from "../src/receipt-eligibility.ts";
 import { extractPaperReceipt, inspectPaperReceipt, isPaperReceipt, paperWarrantyEstimate } from "../src/paper-receipt.ts";
 
@@ -187,6 +188,56 @@ test("NAVER purchase receipts keep wrapped option text and omit following compan
     }
     assert.equal(parseReceipt(text).name, expected);
   }
+});
+
+test("a pasted order label and its next-line value yield the same keyboard and warranty as a single line", () => {
+  const name = "로지텍 MX Keys S 무선 키보드";
+  for (const product of [
+    "상품명: " + name,
+    "상품명\n" + name,
+    "상 품 명：\r\n\r\n  " + name,
+    "제품명\n" + name,
+    "Product Name:\n" + name,
+  ]) {
+    const text = ["네이버페이 구매 영수증", product, "모델명: MX Keys S", "제조사: Logitech",
+      "구매일: 2026-09-15", "결제 금액: 149,000원"].join("\n");
+    const { fields, suggestedBrand } = normalizeIntake(text, "order");
+    assert.deepEqual(fields, { name, model: "MX Keys S", purchaseDate: "2026-09-15", price: 149000 });
+    assert.equal(suggestedBrand, "Logitech");
+    const device = registrationProduct(fields);
+    assert.deepEqual(device, { model: "MX Keys S", category: "keyboard" });
+    const warranty = inferWarranty({ ...device, brand: suggestedBrand!, purchaseDate: fields.purchaseDate!,
+      country: "대한민국", condition: "new" })[0];
+    assert.equal(warranty.state, "estimated");
+    assert.equal(warranty.expiry, "2027-09-15");
+  }
+  assert.deepEqual(registrationProduct({ name: "집에서 쓰는 기기", model: "MX Keys S" }),
+    { model: "MX Keys S", category: "keyboard" });
+  assert.deepEqual(registrationProduct({ name: "로지텍 MX Keys S" }),
+    { model: "MX Keys S", category: "keyboard" });
+  const unknown = registrationProduct({ name: "로지텍 미확인 기기", model: "QA-901" });
+  assert.equal(unknown.category, "other");
+  assert.equal(inferWarranty({ ...unknown, brand: "Logitech", country: "대한민국",
+    purchaseDate: "2026-09-15", condition: "new" })[0].expiry, undefined);
+});
+
+test("split product fields preserve item boundaries and do not use another field or a sensitive value", () => {
+  for (const line of [
+    "모델명: MX Keys S", "주문 번호", "카드번호", "배송지: 테스트 주소", "사업자등록번호",
+    "구매일 2026-09-15", "합계 149,000원", "149,000원", "2026년 9월 15일",
+    "person@example.test", "https://example.test/track", "010-0000-0000",
+  ]) {
+    const text = "상품명\n" + line + "\n구매일: 2026-09-15";
+    assert.equal(normalizeIntake(text, "order").fields.name, undefined, line);
+  }
+  const last = normalizeIntake("네이버쇼핑\n상품명\n로지텍 MX Keys S", "order");
+  assert.equal(last.fields.name, "로지텍 MX Keys S");
+  const multi = normalizeIntake("상품명\n키보드\n제품명\n마우스\n합계: 100,000원", "order");
+  assert.equal(multi.fields.name, undefined);
+  assert.equal(multi.fields.price, undefined);
+  assert.match(multi.warnings.join(" "), /여러/);
+  assert.match(nonDeviceReceiptReason("상품명\nFL Studio Producer Edition") ?? "", /디지털/);
+  assert.equal(normalizeIntake("상품명\n로지텍 MX Keys S", "label").fields.name, undefined);
 });
 
 test("repeated wrap labels retain the multi-item guard and optional discount in a title stays a title", () => {

@@ -17,6 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "node scripts/run-browser-checks.mjs",
     "test:e2e:home": "node scripts/home-preview-e2e.mjs",
+    "test:e2e:first-use": "node scripts/first-use-retest-e2e.mjs",
     "test:research": "node scripts/run-research-checks.mjs",
     "test": "node --experimental-strip-types --test \"tests/*.test.ts\" \"tests/*.test.mjs\"",
     "evaluate:receipts": "node --experimental-strip-types scripts/evaluate-receipts.mjs",

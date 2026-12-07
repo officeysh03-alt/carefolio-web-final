@@ -81,6 +81,7 @@ export default function App() {
     useState<InvalidStoredRecordError>();
   const [recoveryStatus, setRecoveryStatus] = useState("");
   const [location, setLocation] = useState<AppLocation>(home);
+  const [registeredId, setRegisteredId] = useState<string>();
   const [reviewDraft, setReviewDraft] = useState<Receipt>();
   useEffect(() => () => { releaseUnusedFile(reviewDraft); }, [reviewDraft]);
   const { page, panel } = location;
@@ -146,6 +147,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   function navigate(next: AppLocation, replace = false, receiptDraft?: Receipt) {
+    setRegisteredId(undefined);
     if (next.page === "compare") lastCompareDeviceId.current = next.compareDeviceId;
     if (Platform.OS === "web") {
       const state = { ...window.history.state, carefolio: next };
@@ -353,6 +355,7 @@ export default function App() {
         : [d, ...current.devices],
     });
     releaseUnusedFile(exists?.receipt);
+    if (!exists) setRegisteredId(d.id);
     const item = researchItem(d);
     const previous = exists && researchItem(exists);
     if (Platform.OS === "web" && item && (!previous || researchKey(previous) !== researchKey(item))) {
@@ -577,6 +580,7 @@ export default function App() {
     );
   const selected = panel?.id ? data.devices.find((d) => d.id === panel.id) : undefined;
   const personalDevices = data.devices.filter((d) => !d.demo);
+  const registered = personalDevices.find((d) => d.id === registeredId);
   const due = personalDevices
     .flatMap((d) =>
       coverageItems(d).map((w) => ({ d, w, days: daysUntil(w.expiry) })),
@@ -937,6 +941,23 @@ export default function App() {
             )}
           </View>
         ) : null}
+        {registered && !panel ? (
+          <Row style={{ paddingHorizontal: desktop ? 35 : 18, paddingVertical: 10, gap: 8, backgroundColor: C.softBlue }}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Txt size={13} color={C.muted} accessibilityLiveRegion="polite">방금 등록한 기기</Txt>
+              <Txt size={16} weight="700" numberOfLines={1}>{registered.name}</Txt>
+            </View>
+            <Button small onPress={() => props.onDetail(registered)}>등록한 기기 상세 보기</Button>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="등록 완료 안내 닫기"
+              onPress={() => setRegisteredId(undefined)}
+              style={{ padding: 8 }}
+            >
+              <Icon name="close" size={16} />
+            </Pressable>
+          </Row>
+        ) : null}
         <ScrollView
           key={page}
           contentContainerStyle={{
@@ -968,8 +989,9 @@ export default function App() {
                 <Row style={{ gap: 7, flex: 1, minWidth: 190 }}>
                   <Icon name="info" size={14} color="#7B8EA8" />
                   <Txt size={13} color="#7B8EA8">
-                    시연용 샘플 기기가 포함돼 있어요. 내 기기를 등록해
-                    시작하세요.
+                    {personalDevices.length
+                      ? "시연용 샘플과 직접 등록한 기기가 함께 있어요."
+                      : "시연용 샘플 기기가 포함돼 있어요. 내 기기를 등록해 시작하세요."}
                   </Txt>
                 </Row>
                 <Pressable

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Linking, Pressable, View } from "react-native";
 import { Button, C, Row, Txt } from "./ui";
+import { ServiceLink } from "./SourceLink";
 import { addYears, isDate, today, support, type Device } from "./domain";
 import { catalogForDevice, type CatalogOffer } from "./product-catalog";
 import { getProductSupport } from "./product-support";
@@ -243,8 +244,8 @@ export function ProductResearchPanel({
             />
           )}
           {serviceUrl ? (
-            <Source
-              label={supportInfo.serviceLabel || "공식 A/S 접수처 열기"}
+            <ServiceLink
+              label={supportInfo.serviceLabel || base.centerLabel}
               url={serviceUrl}
               notify={notify}
             />

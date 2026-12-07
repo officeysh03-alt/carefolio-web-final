@@ -220,7 +220,7 @@ try {
     .waitFor();
   await btn("A/S 알아보기").click();
   await page
-    .getByRole("link", { name: "공식 A/S 접수처 열기", exact: true })
+    .getByRole("link", { name: "로지텍 A/S 센터 위치·이용 안내", exact: true })
     .waitFor();
   await page
     .getByText("직접 확인한 보증 만료일 2032-10-01", { exact: true })

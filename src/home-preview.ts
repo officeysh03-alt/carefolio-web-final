@@ -59,6 +59,7 @@ export function homePreview(repairWon = 30000) {
     earbuds: earbuds.model,
     part,
     serviceUrl: support.serviceUrl,
+    serviceLabel: support.serviceLabel,
     policy: support.policy,
     expiry: support.policy
       ? addYears(purchaseDate, support.policy.years)

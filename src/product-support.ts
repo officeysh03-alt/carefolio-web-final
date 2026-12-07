@@ -19,8 +19,10 @@ export type ProductSupport = {
   policy?: ModelWarrantyPolicy;
 };
 
-const logitechCenter =
-  "https://support.logi.com/hc/ko/articles/360023351173-내방센터-정보-한국";
+export const logitechCenter = {
+  serviceUrl: "https://support.logi.com/hc/ko/articles/360023351173-내방센터-정보-한국",
+  serviceLabel: "로지텍 A/S 센터 위치·이용 안내",
+};
 const sonyCenter = "https://www.sony.co.kr/scs/handler/Service-AsCenter?asa=Sa";
 const sonyWarranty = "https://www.sony.co.kr/scs/handler/SCSWarranty-Start";
 // Date of the manual check of the Korean product specifications, never the date the app opened.
@@ -93,10 +95,10 @@ export function getProductSupport({
     const product = logitechProducts.find(
       (p) => p.category === category && p.aliases.includes(key),
     );
-    if (!product) return { serviceUrl: logitechCenter };
+    if (!product) return { ...logitechCenter };
     return {
       warrantyUrl: product.source,
-      serviceUrl: logitechCenter,
+      ...logitechCenter,
       policy: {
         title: product.title,
         years: product.years,
@@ -115,6 +117,7 @@ export function getProductSupport({
       return {
         warrantyUrl: sonyWarranty,
         serviceUrl: sonyCenter,
+        serviceLabel: "소니 A/S 센터 위치·이용 안내",
         partsUrl: `https://store.sony.co.kr/product-view/${productId}`,
       };
     }

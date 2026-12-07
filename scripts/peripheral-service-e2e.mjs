@@ -23,7 +23,9 @@ try {
   await button("정보 가져오고 확인하기").click();
   await button("기기 등록하기").click();
   await button("로지텍 시연 키보드 상세 보기").click();
-  await button("공식 AS 센터").waitFor();
+  await page.getByRole("dialog").getByRole("link", {
+    name: "로지텍 A/S 센터 위치·이용 안내", exact: true,
+  }).waitFor();
   await page
     .getByText(/확인 필요/)
     .first()

@@ -1,7 +1,7 @@
 import { validateProfile, type DeviceProfile } from "./profile.ts";
 import { receiptRows } from "./receipt-rows.ts";
 import type { PaperReceiptDetails } from "./paper-receipt.ts";
-import { estimateProductWarranty } from "./product-support.ts";
+import { estimateProductWarranty, logitechCenter } from "./product-support.ts";
 import {
   parseReferencePrices,
   type ReferencePrice,
@@ -121,45 +121,51 @@ export const brands: Brand[] = [
 ];
 export const support: Record<
   Brand,
-  { warranty: string; center: string; repair: string; label: string }
+  { warranty: string; center: string; centerLabel: string; repair: string; label: string }
 > = {
   Apple: {
     warranty: "https://checkcoverage.apple.com/?locale=ko_KR",
     center: "https://locate.apple.com/kr/ko/service",
+    centerLabel: "Apple 공인 서비스 제공업체 찾기",
     repair: "https://support.apple.com/ko-kr/repair",
     label: "Apple 지원",
   },
   Samsung: {
     warranty: "https://www.samsungsvc.co.kr/info/fee?tab=assure",
     center: "https://www.samsungsvc.co.kr/reserve/reserveCenter",
+    centerLabel: "삼성전자서비스 센터 방문 예약",
     repair: "https://www.samsungsvc.co.kr/info/fee",
     label: "삼성전자서비스",
   },
   LG: {
     warranty: "https://www.lge.co.kr/support/rates-warranty-guide",
     center: "https://www.lge.co.kr/support/find-service-center",
+    centerLabel: "LG전자 서비스센터 찾기",
     repair: "https://www.lge.co.kr/support",
     label: "LG전자 고객지원",
   },
   Dell: {
     warranty: "https://www.dell.com/support/home/ko-kr?app=warranty",
     center: "https://www.dell.com/support/home/ko-kr",
+    centerLabel: "Dell 제품 지원 안내",
     repair: "https://www.dell.com/support/home/ko-kr",
     label: "Dell 지원",
   },
   HP: {
     warranty: "https://support.hp.com/kr-ko/check-warranty",
     center: "https://support.hp.com/kr-ko/contact",
+    centerLabel: "HP 고객지원 문의",
     repair: "https://support.hp.com/kr-ko",
     label: "HP 고객지원",
   },
   Logitech: {
     warranty: "https://www.logitech.com/ko-kr/tos/limited-hardware-warranty",
-    center: "https://www.logitech.com/ko-kr/about/contact",
+    center: logitechCenter.serviceUrl,
+    centerLabel: logitechCenter.serviceLabel,
     repair: "https://www.logitech.com/ko-kr/support.html",
     label: "로지텍 고객지원",
   },
-  기타: { warranty: "", center: "", repair: "", label: "제조사에 직접 확인" },
+  기타: { warranty: "", center: "", centerLabel: "제조사 A/S 문의 안내", repair: "", label: "제조사에 직접 확인" },
 };
 export const defaultSettings: Settings = {
   reminders: false,

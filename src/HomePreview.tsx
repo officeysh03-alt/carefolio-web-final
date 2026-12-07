@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { Linking, Platform, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { money } from "./domain";
 import { homePreview } from "./home-preview";
-import { Button, C, Icon, Row, Txt, font } from "./ui";
+import { Button, C, Icon, Row, Txt } from "./ui";
+
+import { ServiceLink, SourceLink } from "./SourceLink";
 
 const sections = [
   { id: "price", label: "가격 예시 보기", icon: "compare" },
@@ -11,53 +13,10 @@ const sections = [
 ] as const;
 type Section = (typeof sections)[number]["id"];
 
-function SourceLink({
-  url,
-  label,
-  notify,
-}: {
-  url: string;
-  label: string;
+export function HomePreview({ notify, onRegister }: {
   notify: (message: string) => void;
+  onRegister: () => void;
 }) {
-  if (Platform.OS === "web") {
-    return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label}
-        style={{
-          color: C.blue,
-          fontFamily: font,
-          fontSize: 15,
-          lineHeight: 1.7,
-          fontWeight: 600,
-          overflowWrap: "anywhere",
-        }}
-      >
-        {label} ↗
-      </a>
-    );
-  }
-  return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={label}
-      onPress={() =>
-        Linking.openURL(url).catch(() =>
-          notify("공식 페이지를 열 수 없어요. 연결을 확인해 주세요."),
-        )
-      }
-    >
-      <Txt size={15} color={C.blue} weight="600">
-        {label} ↗
-      </Txt>
-    </Pressable>
-  );
-}
-
-export function HomePreview({ notify }: { notify: (message: string) => void }) {
   const [section, setSection] = useState<Section>();
   const [repairWon, setRepairWon] = useState(30000);
   const {
@@ -68,6 +27,7 @@ export function HomePreview({ notify }: { notify: (message: string) => void }) {
     earbuds,
     part,
     serviceUrl,
+    serviceLabel,
     policy,
     expiry,
   } = homePreview(repairWon);
@@ -133,6 +93,11 @@ export function HomePreview({ notify }: { notify: (message: string) => void }) {
           );
         })}
       </View>
+      {section && (
+        <Button small icon="plus" onPress={onRegister} style={{ alignSelf: "flex-start" }}>
+          {section === "service" ? "내 기기 등록하고 A/S 확인하기" : "내 기기 등록하기"}
+        </Button>
+      )}
       {section === "price" && (
         <View style={{ gap: 10 }}>
           <View style={{ gap: 2 }}>
@@ -226,9 +191,9 @@ export function HomePreview({ notify }: { notify: (message: string) => void }) {
             접수 전에 로지텍 한국 지원 페이지에서 내방센터 위치와 운영 안내를
             확인하세요.
           </Txt>
-          {serviceUrl && (
-            <SourceLink
-              label="로지텍 공식 A/S 센터 열기"
+          {serviceUrl && serviceLabel && (
+            <ServiceLink
+              label={serviceLabel}
               url={serviceUrl}
               notify={notify}
             />

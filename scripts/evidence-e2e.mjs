@@ -219,7 +219,11 @@ try {
         (item) => item.name === "Elgato Stream Deck MK.2",
       );
       assert.equal(saved.brand, "기타");
-      assert.equal(await button(page, "공식 AS 센터").count(), 0);
+      assert.equal(
+        await page.getByRole("dialog").getByRole("link", {
+          name: /센터|제조사 A\/S 문의 안내|고객지원 문의|제품 지원 안내/,
+        }).count(), 0,
+      );
     },
   );
   assert.deepEqual(errors, []);

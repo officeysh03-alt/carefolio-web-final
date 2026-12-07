@@ -277,7 +277,7 @@ export function Dashboard(p: ScreenProps) {
           }).format(new Date())}
         </Txt>
       </Row>
-      <HomePreview notify={p.notify} />
+      <HomePreview notify={p.notify} onRegister={p.onAdd} />
       <View
         style={{
           backgroundColor: "#EAF1FF",
@@ -1543,8 +1543,10 @@ export function Support(p: ScreenProps) {
               url: service.warranty,
             },
             {
-              title: "공식 센터 찾기",
-              desc: "수리 가능 제품과 운영시간 확인",
+              title: service.centerLabel,
+              desc: service.center
+                ? Platform.OS === "web" ? "제조사 사이트가 새 탭에서 열려요." : "제조사 사이트에서 확인하세요."
+                : "제품 보증서에서 제조사나 국내 유통사를 확인해 주세요.",
               icon: "support",
               url: service.center,
             },

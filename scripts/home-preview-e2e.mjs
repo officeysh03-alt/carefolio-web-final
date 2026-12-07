@@ -181,7 +181,7 @@ async function preview(context, p, e, openLinks) {
   await source(
     p,
     e,
-    "로지텍 공식 A/S 센터 열기",
+    "로지텍 A/S 센터 위치·이용 안내",
     /^support\.logi\.com$/,
     openLinks,
     "/hc/ko/",

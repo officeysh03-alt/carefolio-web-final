@@ -13,8 +13,9 @@ import type { ProfileDrafts } from "./profile-drafts";
 import { ProductResearchPanel } from "./ProductResearchPanel";
 import type { ResaleComparable } from "./profile";
 import type { ReferencePrice } from "./reference-prices";
-import { knownReceiptModel, type CurrentPolicy } from "./product-research";
+import { registrationProduct, type CurrentPolicy } from "./product-research";
 import { getProductSupport } from "./product-support";
+import { ServiceLink } from "./SourceLink";
 import { DeviceSummaryExport } from "./DeviceSummaryExport";
 import { normalizeCountry } from "./domain";
 import React, { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react";
@@ -44,7 +45,6 @@ import {
   brands,
   categories,
   warrantiesAfterEdit,
-  isRecognizedPhoneModel,
   validateDevice,
   uid,
   today,
@@ -354,26 +354,8 @@ export function Register({
     ]
       .filter(Boolean)
       .join(" ");
-    const product = `${parsed.name ?? ""} ${parsed.model ?? ""}`;
-    let nextCategory = initial?.category ?? "other";
-    if (/keyboard|키보드/i.test(product)) nextCategory = "keyboard";
-    else if (
-      /headset|헤드셋|헤드폰|headphones|airpods|에어팟|버즈|buds/i.test(product)
-    )
-      nextCategory = "audio";
-    else if (/book|노트북|gram|그램/i.test(product)) nextCategory = "laptop";
-    else if (/ipad|tab|태블릿/i.test(product)) nextCategory = "tablet";
-    else if (
-      isRecognizedPhoneModel(
-        /galaxy|갤럭시|SM-[SAF]\d/i.test(product) ? "Samsung" : "Apple",
-        product,
-      )
-    )
-      nextCategory = "phone";
     // Each extraction starts from the saved device, never stale OCR candidates.
-    const printed = !parsed.model && parsed.name ? knownReceiptModel(parsed.name) : undefined;
-    if (printed && nextCategory === "other") nextCategory = printed.category;
-    const nextModel = parsed.model ?? printed?.model ?? initial?.model ?? "";
+    const { category: nextCategory, model: nextModel } = registrationProduct(parsed, initial);
     setModelEntry(nextModel.trim() ? "visible" : "closed");
     setValues((previous) => ({
       ...previous,
@@ -1232,7 +1214,8 @@ export function Detail({
   const [repairExpiry, setRepairExpiry] = useState("");
   const [busy, setBusy] = useState(false);
   const status = warrantyStatus(d);
-  const officialCenter = getProductSupport(d).serviceUrl || support[d.brand].center;
+  const productSupport = getProductSupport(d);
+  const officialCenter = productSupport.serviceUrl || support[d.brand].center;
   async function updateExpiry() {
     if (d.purchaseDateUnknown && state === "estimated") {
       notify("구매일을 모르는 기기는 제조사에서 확인한 보증을 입력해 주세요.");
@@ -1389,6 +1372,13 @@ export function Detail({
           </Txt>
         </View>
       </View>
+      {tab === "info" && officialCenter ? (
+        <ServiceLink
+          label={productSupport.serviceLabel || support[d.brand].centerLabel}
+          url={officialCenter}
+          notify={notify}
+        />
+      ) : null}
       <Row style={{ flexWrap: "wrap" }}>
         {[
           { v: "info", l: "기기 · 보증 정보" },
@@ -1600,19 +1590,6 @@ export function Detail({
             <Button variant="secondary" small icon="edit" onPress={() => onEdit()}>
               기기 정보 수정
             </Button>
-            {officialCenter ? (
-              <Button
-                small
-                icon="external"
-                onPress={() =>
-                  Linking.openURL(officialCenter).catch(() =>
-                    notify("센터 찾기를 열지 못했어요."),
-                  )
-                }
-              >
-                공식 AS 센터
-              </Button>
-            ) : null}
             <Button
               variant="secondary"
               small

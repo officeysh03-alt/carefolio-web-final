@@ -1,5 +1,5 @@
-import { addYears, isDate, type Device, type Warranty } from "./domain.ts";
-import { normalizeIntake } from "./intake.ts";
+import { addYears, isDate, isRecognizedPhoneModel, type Device, type Warranty } from "./domain.ts";
+import { normalizeIntake, type IntakeFields } from "./intake.ts";
 import { getProductSupport } from "./product-support.ts";
 import { isPaperReceipt } from "./paper-receipt.ts";
 import {
@@ -151,6 +151,24 @@ export function knownReceiptModel(
   )
     return { model: clean, category: "audio" };
   return undefined;
+}
+
+// A model printed in its own field is also usable for category lookup, even
+// when the product name doesn't repeat a generic word such as "keyboard".
+export function registrationProduct(
+  fields: Pick<IntakeFields, "name" | "model">,
+  previous?: Pick<Device, "model" | "category">,
+): Pick<Device, "model" | "category"> {
+  const product = `${fields.name ?? ""} ${fields.model ?? ""}`;
+  const printed = knownReceiptModel(fields.model || fields.name || "");
+  let category = previous?.category ?? "other";
+  if (/keyboard|키보드/i.test(product)) category = "keyboard";
+  else if (/headset|헤드셋|헤드폰|headphones|airpods|에어팟|버즈|buds/i.test(product)) category = "audio";
+  else if (/book|노트북|gram|그램/i.test(product)) category = "laptop";
+  else if (/ipad|tab|태블릿/i.test(product)) category = "tablet";
+  else if (isRecognizedPhoneModel(/galaxy|갤럭시|SM-[SAF]\d/i.test(product) ? "Samsung" : "Apple", product)) category = "phone";
+  else if (printed) category = printed.category;
+  return { model: fields.model ?? printed?.model ?? previous?.model ?? "", category };
 }
 
 export function researchKey(d: ResearchItem) {
